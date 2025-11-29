@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  /* Custom scrollbar for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-500 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+  }
+  
+  .input-field {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200;
+  }
+  
+  .message-bubble-user {
+    @apply bg-blue-500 text-white rounded-2xl rounded-tr-none px-4 py-2 max-w-[70%] ml-auto;
+  }
+  
+  .message-bubble-bot {
+    @apply bg-gray-100 text-gray-800 border border-gray-200 rounded-2xl rounded-tl-none px-4 py-2 max-w-[70%];
+  }
+  
+  .crisis-alert {
+    @apply border-l-4 border-red-500 bg-red-50 text-red-800 px-4 py-3 rounded-r-lg;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-typing {
+    animation: typing 1.5s infinite;
+  }
+  
+  @keyframes typing {
+    0%, 60%, 100% {
+      opacity: 1;
+    }
+    30% {
+      opacity: 0.5;
+    }
+  }
+}
